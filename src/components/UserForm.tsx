@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Box, Button, TextField, Typography } from "@mui/material";
 import { userFormConfig } from "../config/userFormConfig";
 import type { User } from "../types/user";
@@ -8,15 +8,15 @@ interface Props {
   initialData?: User;
 }
 
+const EMPTY_FORM: User = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
+};
+
 const UserForm = ({ onSubmit, initialData }: Props) => {
-  const [formData, setFormData] = useState<User>(
-    initialData || {
-      firstName: "",
-      lastName: "",
-      email: "",
-      phone: ""
-    }
-  );
+  const [formData, setFormData] = useState<User>(initialData || EMPTY_FORM);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -48,16 +48,25 @@ const UserForm = ({ onSubmit, initialData }: Props) => {
     e.preventDefault();
     if (validate()) {
       onSubmit(formData);
+
+      if (!initialData) {
+        setFormData(EMPTY_FORM);
+      }
+
       setErrors({});
     }
   };
 
+  useEffect(() => {
+    if (initialData) {
+      setFormData(initialData);
+    } else {
+        setFormData(EMPTY_FORM)
+    }
+  }, [initialData]);
+
   return (
-    <Box
-      component="form"
-      onSubmit={handleSubmit}
-      sx={{ maxWidth: 400 }}
-    >
+    <Box component="form" onSubmit={handleSubmit} sx={{ maxWidth: 400 }}>
       <Typography variant="h6" mb={2}>
         {initialData ? "Edit User" : "Add User"}
       </Typography>
@@ -77,12 +86,7 @@ const UserForm = ({ onSubmit, initialData }: Props) => {
         />
       ))}
 
-      <Button
-        type="submit"
-        variant="contained"
-        fullWidth
-        sx={{ mt: 2 }}
-      >
+      <Button type="submit" variant="contained" fullWidth sx={{ mt: 2 }}>
         {initialData ? "Update User" : "Add User"}
       </Button>
     </Box>
