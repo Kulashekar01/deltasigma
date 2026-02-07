@@ -126,3 +126,13 @@ The form UI, validation, and submission logic will automatically adapt without a
 
 Kulashekar Inkollu
 kulashekarinkollu@gmail.com
+
+
+## 🌐 Live Demo
+
+The application is deployed on Vercel:
+
+🔗 https://deltasigma.vercel.app/
+
+> Note: The deployed version showcases the frontend functionality.
+> The mock API (JSON Server) is intended for local development and is not deployed.
